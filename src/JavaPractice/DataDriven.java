@@ -1,0 +1,56 @@
+package JavaPractice;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Iterator;
+
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class DataDriven {
+	
+	//Identify test cases column by scanning the entire 1st row
+	//Once the column is identified then scan entire test case column to identify purchase row
+	// aftre u grab purchase testcase row = pull alll the data of row and feed into test
+
+	public static void main(String[] args) throws IOException {
+		
+		//fileInput stream arguments
+		FileInputStream fis = new FileInputStream("D://Book1.xlsx");
+		XSSFWorkbook workbook = new XSSFWorkbook(fis);
+			
+		int sheets = workbook.getNumberOfSheets();
+		for (int i=0 ; i<sheets ; i++)
+		{
+			if(workbook.getSheetName(i).equalsIgnoreCase("testdata"))
+			{
+				XSSFSheet sheet = workbook.getSheetAt(i);
+				
+				Iterator<Row> rows = sheet.iterator(); //sheet is collection of rows
+				Row firstrow = rows.next();
+				
+				Iterator<Cell> ce = firstrow.cellIterator();  //row is collection of cells 
+				int k=0;
+				int column=0;
+				while (ce.hasNext())
+				{
+					Cell value = ce.next();
+					if(value.getStringCellValue().equalsIgnoreCase("Data2"))
+					{
+						column=k;
+					}
+					k++;
+				}
+				System.out.println(column);
+			
+				
+				
+			}
+			
+			
+		}
+
+	}
+
+}
